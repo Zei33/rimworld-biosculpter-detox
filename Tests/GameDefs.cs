@@ -120,10 +120,16 @@ namespace BiosculpterDetox.Tests
                     "the build needs it to resolve the game assemblies.");
             }
 
+            // 1.7.5037 moved the game's Data folder from the install root into RimWorld.app.
             var dataDir = Path.Combine(rimWorldDir, "Data");
             if (!Directory.Exists(dataDir))
             {
-                throw new DirectoryNotFoundException("No Data directory under RimWorldDir: " + dataDir);
+                dataDir = Path.Combine(rimWorldDir, "RimWorld.app", "Data");
+            }
+            if (!Directory.Exists(dataDir))
+            {
+                throw new DirectoryNotFoundException(
+                    "No Data directory under RimWorldDir or its RimWorld.app: " + rimWorldDir);
             }
 
             foreach (var module in Directory.GetDirectories(dataDir))
@@ -151,10 +157,16 @@ namespace BiosculpterDetox.Tests
                     "the build needs it to resolve the game assemblies.");
             }
 
+            // 1.7.5037 moved the game's Data folder from the install root into RimWorld.app.
             var dataDir = Path.Combine(rimWorldDir, "Data");
             if (!Directory.Exists(dataDir))
             {
-                throw new DirectoryNotFoundException("No Data directory under RimWorldDir: " + dataDir);
+                dataDir = Path.Combine(rimWorldDir, "RimWorld.app", "Data");
+            }
+            if (!Directory.Exists(dataDir))
+            {
+                throw new DirectoryNotFoundException(
+                    "No Data directory under RimWorldDir or its RimWorld.app: " + rimWorldDir);
             }
 
             var result = new Dictionary<string, HashSet<string>>(StringComparer.Ordinal);
